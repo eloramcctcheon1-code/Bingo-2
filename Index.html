@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bingo [2]</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#ffffff">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Arial;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f7f7f7;color:#111}
+.app{max-width:520px;margin:auto;background:#fff;min-height:100vh;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.08)}
+#xmas{position:absolute;inset:0;pointer-events:none;opacity:.07;font-size:54px;line-height:2.4;word-spacing:70px;padding:70px 10px;overflow:hidden;z-index:0}
+header,main,nav{position:relative;z-index:2}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px;background:rgba(255,255,255,.94);position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:21px;white-space:nowrap;cursor:pointer}
+.logo img{width:34px;height:34px;vertical-align:middle;border-radius:8px}
+.spacer{flex:1}
+.pill{border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 13px;font-weight:700}
+.pill.black{background:#000;color:#fff;border-color:#000}
+.iconBtn{border:0;background:none;font-size:21px;padding:6px}
+main{padding:8px 18px 105px}
+.page{display:none}.page.active{display:block}
+.hero{text-align:center;padding:28px 0 18px}
+.heroLogo{font-size:58px;font-weight:950;letter-spacing:-3px;line-height:1}
+.heroLogo img{width:74px;height:74px;vertical-align:middle;border-radius:16px}
+.hero p{color:#666;margin:10px 0 0}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #e3e3e3;border-radius:18px;padding:8px 8px 8px 16px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.search input{flex:1;border:0;outline:0;font-size:17px;min-width:0;background:transparent}
+.scanBtn{background:#000;color:#fff;border:0;border-radius:12px;width:46px;height:42px;font-size:20px}
+.micBtn{border:0;background:none;font-size:20px}
+.chips{display:flex;gap:8px;margin:14px 0 4px;overflow:auto;padding-bottom:4px}
+.chip{border:1px solid #e3e3e3;background:#fff;border-radius:12px;padding:10px 14px;font-weight:650;white-space:nowrap}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
+.sectionHead h2{font-size:21px;margin:0}
+.sectionHead span{color:#666;font-size:14px}
+.sites{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:10px}
+.sites a{color:#111;text-decoration:none;font-size:14px}
+.siteIcon{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:#f4f4f4;overflow:hidden}
+.siteIcon img{width:42px;height:42px;object-fit:contain}
+.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shop{border:1px solid #eee;border-radius:16px;padding:16px;text-decoration:none;color:#111;background:#fff}
+.shop b{font-size:24px;color:#f68b1e}.shop small{display:block;color:#555;margin-top:5px}
+.toolsRow{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:10px}
+.toolBtn{border:0;background:none;font-size:14px;color:#111}
+.toolIcon{width:62px;height:62px;border-radius:16px;background:#f1f1f1;display:grid;place-items:center;margin:0 auto 8px;font-size:27px;font-weight:800}
+.newsItem{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #f0f0f0;color:#111;text-decoration:none}
+.newsItem img{width:104px;height:76px;object-fit:cover;border-radius:12px;background:#eee}
+.newsItem small{display:block;color:#777;margin-top:6px}
+#aiBtn{position:fixed;right:calc(50% - 240px);bottom:92px;width:68px;height:68px;border-radius:50%;background:#000;color:#fff;border:0;z-index:30;font-weight:800;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+@media(max-width:540px){#aiBtn{right:18px}}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.97);border-top:1px solid #eee;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:25}
+nav button{border:0;background:none;color:#555;font-size:12px}
+nav button b{display:block;font-size:22px;color:#111;margin-bottom:2px}
+nav button.on{color:#000;font-weight:800}
+.bigTitle{font-size:44px;letter-spacing:-1.5px;margin:22px 0 6px}
+.sub{color:#666;margin:0 0 22px}
+.toolGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.toolCard{border:1px solid #eee;background:#fff;border-radius:18px;padding:16px 6px;text-align:center;font-size:13px;min-height:118px}
+.card{border:1px solid #eee;border-radius:20px;padding:18px;margin-top:18px;background:#fff}
+.blackBtn{background:#000;color:#fff;border:0;border-radius:14px;padding:16px;width:100%;font-weight:800;font-size:16px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:13px;margin:6px 0;font-size:16px;background:#fff}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.tabs{display:flex;gap:18px;overflow:auto;border-bottom:1px solid #eee;margin-top:16px}
+.tabs button{border:0;background:none;padding:11px 0;font-size:16px;color:#555;white-space:nowrap}
+.tabs button.on{color:#000;font-weight:800;border-bottom:3px solid #000}
+.aiReview{border:1px solid #eee;border-radius:20px;padding:18px;margin:18px 0;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+.result{padding:17px 0;border-bottom:1px solid #eee}
+.result a{color:#1558c0;font-size:19px;text-decoration:none}
+.result p{color:#444;line-height:1.45}
+.fav{width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px;background:#f1f1f1}
+.imgGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.imgGrid img{width:100%;height:180px;object-fit:cover;border-radius:14px}
+.chatUser{background:#000;color:#fff;border-radius:20px;padding:16px;margin:16px 0 16px 60px;line-height:1.45}
+.chatAI{background:#f4f4f4;border-radius:20px;padding:16px;margin:16px 40px 16px 0;line-height:1.5}
+.chatAI img{width:100%;border-radius:16px;margin-top:12px}
+.banner{display:none;position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;z-index:60;border-radius:18px;padding:16px;color:#fff}
+#updateBox{bottom:178px;background:#159947}
+#installBox{bottom:92px;background:#111}
+.banner button{background:#fff;color:#000;border:0;border-radius:999px;padding:11px 18px;font-weight:800;float:right}
+.settingRow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;border-bottom:1px solid #eee}
+.settingRow small{display:block;color:#777;margin-top:4px}
+.switch{width:54px;height:32px;border-radius:999px;background:#000;position:relative;border:0;flex:none}
+.switch:after{content:"";position:absolute;right:4px;top:4px;width:24px;height:24px;background:#fff;border-radius:50%}
+.switch.off{background:#ddd}.switch.off:after{right:auto;left:4px}
+.ring{width:170px;height:170px;border-radius:50%;background:conic-gradient(#000 var(--p,0%),#eee 0);display:grid;place-items:center;margin:auto}
+.ringInner{width:138px;height:138px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center}
+.ringInner b{font-size:34px}
+.progress{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:18px 0 8px}
+.progress div{height:100%;background:#000}
+.week{display:flex;align-items:end;gap:14px;height:110px;margin-top:16px}
+.week div{flex:1;background:#ddd;border-radius:7px 7px 0 0;position:relative}
+.week div.today{background:#000}
+.week span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:12px;color:#666}
+</style></head>
+<body>
+<div class="app">
+<div id="xmas"></div>
+
+<header>
+  <div class="logo" onclick="showPage('home')"><img src="logo.png"> Bingo<sup>[2]</sup></div>
+  <div class="spacer"></div>
+  <button class="pill" id="privateBtn" onclick="togglePrivate()">👁 Private</button>
+  <button class="pill" id="toolsTopBtn" onclick="showPage('tools')">⚒ Tools</button>
+  <button class="iconBtn" onclick="showPage('settings')">⚙️</button>
+</header>
+
+<main>
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="heroLogo"><img src="logo.png"> Bingo<sup style="font-size:26px">[2]</sup></div>
+    <p>Fast browsing. Light on data.</p>
+  </div>
+  <form class="search" onsubmit="event.preventDefault();search(document.getElementById('q').value)">
+    <span>🔍</span><input id="q" placeholder="Search inside Bingo">
+    <button type="button" class="micBtn" onclick="voiceSearch()">🎙️</button>
+    <button type="button" class="scanBtn" onclick="scan()">⌗</button>
+  </form>
+  <div class="chips">
+    <button class="chip" onclick="document.getElementById('q').focus()">⚡ Search</button>
+    <button class="chip" onclick="showPage('explore')">▦ Discover</button>
+    <button class="chip" onclick="alert('Downloads will show here')">⬇ Downloads</button>
+    <button class="chip" onclick="showSaved()">🔖 Saved</button>
+  </div>
+
+  <div class="sectionHead"><h2>Popular Sites</h2><span>See all ›</span></div>
+  <div class="sites">
+    <a href="https://youtube.com" target="_blank"><div class="siteIcon"><img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=128"></div>YouTube</a>
+    <a href="https://instagram.com" target="_blank"><div class="siteIcon"><img src="https://www.google.com/s2/favicons?domain=instagram.com&sz=128"></div>Instagram</a>
+    <a href="https://x.com" target="_blank"><div class="siteIcon" style="background:#000;color:#fff;font-size:34px;font-weight:900">𝕏</div>X</a>
+    <a href="https://wikipedia.org" target="_blank"><div class="siteIcon"><img src="https://www.google.com/s2/favicons?domain=wikipedia.org&sz=128"></div>Wikipedia</a>
+  </div>
+
+  <div class="sectionHead"><h2>Shop and Save</h2><span>See all ›</span></div>
+  <div class="shopGrid">
+    <a class="shop" href="https://jumia.com.ng" target="_blank"><b>jumia 🛍</b><small>Deals from ₦99</small></a>
+    <a class="shop" href="https://temu.com" target="_blank"><b>Temu 🛒</b><small>Low prices, daily picks</small></a>
+  </div>
+
+  <div class="sectionHead"><h2>Tools</h2><span onclick="showPage('tools')">See all ›</span></div>
+  <div class="toolsRow">
+    <button class="toolBtn" onclick="openTool('currency')"><div class="toolIcon" style="font-size:15px">₦⇄$</div>Currency</button>
+    <button class="toolBtn" onclick="showPage('exercise')"><div class="toolIcon">🏃</div>Exercise</button>
+    <button class="toolBtn" onclick="openTool('calc')"><div class="toolIcon">🧮</div>Calculator</button>
+    <button class="toolBtn" onclick="openTool('notes')"><div class="toolIcon">📝</div>Notes</button>
+  </div>
+
+  <div class="sectionHead"><h2>Today's News</h2><span>See all ›</span></div>
+  <div class="tabs" id="newsTabs"></div>
+  <div id="news">Loading news...</div>
+</section>
+
+<section class="page" id="page-search">
+  <form class="search" onsubmit="event.preventDefault();search(document.getElementById('q2').value)">
+    <span>🔍</span><input id="q2">
+    <button type="button" class="micBtn" onclick="document.getElementById('q2').value=''">✕</button>
+    <button type="button" class="micBtn" onclick="voiceSearch()">🎙️</button>
+    <button type="button" class="scanBtn" onclick="scan()">⌗</button>
+  </form>
+  <div class="tabs" id="searchTabs"></div>
+  <div class="aiReview"><b style="font-size:20px">✦ AI Review</b><p id="aiReview">Bingo AI is reviewing...</p><small>ⓘ About this result</small></div>
+  <div id="resultBox">Searching inside Bingo...</div>
+</section>
+
+<section class="page" id="page-tools">
+  <h1 class="bigTitle">Tools</h1>
+  <p class="sub">Handy utilities. No bloat, just fast.</p>
+  <div class="toolGrid">
+    <button class="toolCard" onclick="openTool('currency')"><div class="toolIcon" style="font-size:14px">₦⇄$</div>Currency Converter</button>
+    <button class="toolCard" onclick="openTool('calc')"><div class="toolIcon">🧮</div>Calculator</button>
+    <button class="toolCard" onclick="openTool('weather')"><div class="toolIcon">🌤️</div>Weather</button>
+    <button class="toolCard" onclick="openTool('notes')"><div class="toolIcon">📝</div>Notes</button>
+    <button class="toolCard" onclick="showPage('exercise')"><div class="toolIcon">🏃</div>Exercise</button>
+    <button class="toolCard" onclick="openTool('qr')"><div class="toolIcon">🔳</div>QR Generator</button>
+    <button class="toolCard" onclick="openTool('password')"><div class="toolIcon">🛡️</div>Password Generator</button>
+    <button class="toolCard" onclick="scan()"><div class="toolIcon">⌗</div>Scan to Search</button>
+  </div>
+  <div id="toolBox"></div>
+</section>
+
+<section class="page" id="page-ai">
+  <div style="text-align:center;padding-top:18px">
+    <div style="font-size:38px;font-weight:950"><span style="background:#000;color:#fff;border-radius:16px;padding:8px 12px;font-size:22px">✦ AI</span> Bingo <sup>[2]</sup> AI</div>
+    <p><span style="color:#16a34a">●</span> <b>Active</b> &nbsp;|&nbsp; Free</p>
+    <p class="sub">Ask, plan, create — powered by Bingo AI.</p>
+  </div>
+  <div style="text-align:right"><button class="pill" onclick="document.getElementById('chat').innerHTML=''">＋ New chat</button></div>
+  <div id="chat"></div>
+  <div class="chips">
+    <button class="chip" onclick="quickAI('Plan a festive trip in Nigeria')">✦ Plan a festive trip</button>
+    <button class="chip" onclick="document.getElementById('imgQ').focus()">📷 Generate photo</button>
+    <button class="chip" onclick="quickAI('Gift ideas under ₦2000')">🎁 Gift ideas under ₦2,000</button>
+  </div>
+  <form class="search" onsubmit="askAI(event)">
+    <span>＋</span><input id="aiQ" placeholder="Ask anything">
+    <button type="button" class="micBtn" onclick="voiceAI()">🎙️</button>
+    <button class="scanBtn" style="border-radius:50%">↑</button>
+  </form>
+  <form onsubmit="genImage(event)" style="margin-top:12px">
+    <input id="imgQ" placeholder="Describe photo to generate...">
+    <button class="blackBtn">✦ Generate Photo ✦</button>
+  </form>
+</section>
+
+<section class="page" id="page-exercise">
+  <small>‹ Tools › Exercise</small>
+  <h1 class="bigTitle">Exercise</h1>
+  <p class="sub">Move more. Feel better.</p>
+  <div class="card">
+    <div class="row"><b>📅 Today's Plan</b><span style="text-align:right"><button class="pill">Daily</button></span></div>
+    <div class="row" style="margin-top:20px">
+      <div class="ring" id="stepRing"><div class="ringInner"><div><b id="stepCount">0</b><br><small>steps today<br>of 8,000 goal</small></div></div></div>
+      <div>
+        <p><b>🚶 Walk</b><br>8,000 steps<br><small>≈ 5 km • 45 min</small></p>
+        <p><b>💧 Drink Water</b><br>8 glasses<br><small>Through the day</small></p>
+      </div>
+    </div>
+    <div class="progress"><div id="stepBar" style="width:0%"></div></div>
+    <div class="row"><small id="stepPercent">0% of daily steps</small><small id="stepLeft" style="text-align:right">8,000 to go</small></div>
+  </div>
+  <div class="card">
+    <b>Your daily plan</b>
+    <div class="row"><input id="age" type="number" placeholder="Age"><input id="weight" type="number" placeholder="Weight kg"></div>
+    <select id="goal"><option>Lose weight</option><option>Build muscle</option><option>Stay fit</option></select>
+    <button class="blackBtn" onclick="plan()">Create My Plan</button>
+    <p id="plan"></p>
+    <button class="pill" onclick="loadExercise()">↻ Refresh Steps</button>
+  </div>
+  <div class="card"><b>🚶 Walk 8,000 steps</b><p>Take short walks after meals or during breaks. Every step counts.</p></div>
+  <div class="card"><b>💧 Drink Water</b><p>Aim for 8 glasses of water daily. Set gentle reminders.</p></div>
+  <div class="card"><b>✦ Great job!</b><p>Keep going today.</p></div>
+  <div class="card"><b>This Week</b>
+    <div class="week">
+      <div style="height:45%"><span>M</span></div><div style="height:70%"><span>T</span></div>
+      <div style="height:52%"><span>W</span></div><div class="today" style="height:92%"><span>T</span></div>
+      <div style="height:68%"><span>F</span></div><div style="height:58%"><span>S</span></div>
+      <div style="height:76%"><span>S</span></div>
+    </div><br>
+  </div>
+</section>
+
+<section class="page" id="page-settings">
+  <h1 class="bigTitle">Settings</h1>
+  <p class="sub">Customize your browsing.</p>
+  <div class="card">
+    <div class="settingRow"><div><b>ⓘ Version</b><small>Bingo [2] <span id="versionText"></span></small></div><button class="pill" id="versionPill"></button></div>
+    <div class="settingRow"><div><b>↻ Check for Update</b><small id="updateStatus">Check for new version</small></div><button class="pill black" onclick="checkUpdate(true)">Check</button></div>
+    <div class="settingRow"><div><b>⬇ Install Bingo 2</b><small>Add to home screen for faster access</small></div><button class="pill black" onclick="installBingo()">Install</button></div>
+    <div class="settingRow"><div><b>🗑 Clear History</b><small>Remove browsing history and cache</small></div><button class="pill" onclick="localStorage.clear();alert('History cleared')">›</button></div>
+  </div>
+  <h3>Preferences</h3>
+  <div class="card">
+    <div class="settingRow"><b>🔔 Notifications</b><button class="switch" onclick="this.classList.toggle('off')"></button></div>
+    <div class="settingRow"><b>🍃 Data Saver</b><button class="switch" onclick="this.classList.toggle('off')"></button></div>
+    <div class="settingRow"><b>🌙 Dark Mode</b><button class="switch off" onclick="this.classList.toggle('off')"></button></div>
+  </div>
+  <div style="text-align:center;margin-top:36px">
+    <img src="logo.png" style="width:64px;height:64px;border-radius:14px">
+    <br><b>Bingo [2]</b>
+    <p class="sub">Fast browsing. Light on data.<br><br>Made for fast, light browsing<br>bingo2support@gmail.com</p>
+  </div>
+</section>
+
+<section class="page" id="page-explore">
+  <h1 class="bigTitle">Explore</h1><p class="sub">Discover news, sites and tools.</p>
+  <div id="exploreNews"></div>
+</section>
+<section class="page" id="page-tabs">
+  <h1 class="bigTitle">Tabs</h1><p class="sub">Your open Bingo tabs.</p>
+  <div class="card"><b>Bingo [2] Home</b><p>Current tab</p><button class="pill black" onclick="showPage('home')">Open</button></div>
+  <div class="card"><b id="savedTab">No saved search yet</b><p>Last search</p></div>
+</section>
+<section class="page" id="page-menu">
+  <h1 class="bigTitle">Menu</h1><p class="sub">Everything in Bingo [2].</p>
+  <div class="card">
+    <div class="settingRow" onclick="showPage('tools')"><b>⚒ Tools</b><span>›</span></div>
+    <div class="settingRow" onclick="showPage('ai')"><b>✦ Bingo AI</b><span>›</span></div>
+    <div class="settingRow" onclick="showPage('exercise')"><b>🏃 Exercise</b><span>›</span></div>
+    <div class="settingRow" onclick="scan()"><b>⌗ Scan to Search</b><span>›</span></div>
+    <div class="settingRow" onclick="showPage('settings')"><b>⚙️ Settings</b><span>›</span></div>
+  </div>
+</section>
+</main>
+
+<button id="aiBtn" onclick="showPage('ai')">✦<br>AI</button>
+
+<div class="banner" id="updateBox">
+  <button onclick="updateApp()">Update Now</button>
+  <b>↻ New Bingo [2] update available</b><br><small id="updateText" style="color:#eafff1"></small>
+</div>
+<div class="banner" id="installBox">
+  <button onclick="installBingo()">Install</button>
+  <img src="logo.png" style="width:34px;height:34px;border-radius:8px;vertical-align:middle">
+  <b>Install Bingo [2]</b><br><small style="color:#ddd">Add to your home screen for faster access.</small>
+  <div style="clear:both;text-align:right"><a href="#" onclick="closeInstall();return false" style="color:#fff">Maybe Later</a></div>
+  <p id="installHelp"></p>
+</div>
+
+<nav>
+  <button id="nav-home" class="on" onclick="showPage('home')"><b>⌂</b>Home</button>
+  <button id="nav-explore" onclick="showPage('explore')"><b>◎</b>Explore</button>
+  <button id="nav-tabs" onclick="showPage('tabs')"><b>▦<sup style="background:#000;color:#fff;border-radius:50%;padding:1px 5px;font-size:10px">3</sup></b>Tabs</button>
+  <button id="nav-menu" onclick="showPage('menu')"><b>•••</b>Menu</button>
+</nav>
+</div>
+
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+
+<script>
+const APP_VERSION='3.0.0';
+const $=id=>document.getElementById(id);
+$('versionText').textContent=APP_VERSION;
+$('versionPill').textContent=APP_VERSION;
+let isPrivate=false,currentQuery='',currentTab='web';
+
+(function(){
+  let n=new Date();
+  if(n.getMonth()===11)$('xmas').textContent='🎄 ❄️ ⛄ 🎁 🔔 🦌 ⭐ 🍬 🧦 🎅 '.repeat(30);
+})();
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-'+name).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+  let nav=$('nav-'+name);if(nav)nav.classList.add('on');
+  $('toolsTopBtn').className='pill'+(name=='tools'?' black':'');
+  $('aiBtn').style.display=name=='ai'?'none':'block';
+  if(name=='exercise')loadExercise();
+  if(name=='tabs')$('savedTab').textContent=localStorage.bingoHistory||'No saved search yet';
+  scrollTo(0,0);
+}
+function togglePrivate(){
+  isPrivate=!isPrivate;
+  $('privateBtn').textContent=isPrivate?'👁 Private ON':'👁 Private';
+  $('privateBtn').className='pill'+(isPrivate?' black':'');
+  if(isPrivate)localStorage.removeItem('bingoHistory');
+  alert(isPrivate?'Private mode ON':'Private mode OFF');
+}
+function showSaved(){alert(localStorage.bingoHistory?'Saved search: '+localStorage.bingoHistory:'Nothing saved yet')}
+function voiceSearch(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return alert('Voice search not supported');
+  let r=new SR();r.lang='en-NG';r.onresult=e=>search(e.results[0][0].transcript);r.start();
+}
+function voiceAI(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return alert('Voice not supported');
+  let r=new SR();r.lang='en-NG';r.onresult=e=>{$('aiQ').value=e.results[0][0].transcript};r.start();
+}
+
+const searchTabs=[['web','All'],['images','Images'],['videos','Videos'],['news','News'],['maps','Maps'],['shopping','Shopping']];
+function drawSearchTabs(){
+  $('searchTabs').innerHTML=searchTabs.map(t=>`<button class="${t[0]==currentTab?'on':''}" onclick="loadTab('${t[0]}')">${t[1]}</button>`).join('');
+}
+function search(q,tab='web'){
+  q=(q||'').trim();if(!q)return;
+  currentQuery=q;currentTab=tab;
+  if(!isPrivate)localStorage.bingoHistory=q;
+  showPage('search');$('q2').value=q;
+  drawSearchTabs();loadTab(tab);aiReview(q);
+}
+async function loadTab(type){
+  currentTab=type;drawSearchTabs();
+  let box=$('resultBox'),q=currentQuery;
+  if(type=='maps'){
+    box.innerHTML=`<iframe style="width:100%;height:55vh;border:0;border-radius:16px" src="https://www.openstreetmap.org/export/embed.html?bbox=2.6,4.2,14.7,13.9&layer=mapnik"></iframe><p>Map for <b>${q}</b></p>`;
+    return;
+  }
+  box.innerHTML='Searching inside Bingo...';
+  try{
+    let items=await freeSearch(q,type);
+    if(type=='images'){
+      box.innerHTML=items.length?'<div class="imgGrid">'+items.map(r=>`<a href="${r.url}" target="_blank"><img src="${r.img}"></a>`).join('')+'</div>':'No images found.';
+      return;
+    }
+    box.innerHTML=items.length?items.map(r=>`
+      <div class="result">
+        <img class="fav" src="https://www.google.com/s2/favicons?domain=${host(r.url)}&sz=64">
+        <b>${host(r.url)}</b><br><small>${r.url}</small><br>
+        <a href="${r.url}" target="_blank">${r.title}</a>
+        <p>${r.description||''}</p>
+      </div>`).join(''):'No result yet. Ask Bingo AI or try simpler words.';
+  }catch(e){box.innerHTML='Search failed. Check network.'}
+}
+async function freeSearch(q,type){
+  if(type=='images'){
+    let d=await(await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=30`)).json();
+    return (d.results||[]).map(x=>({title:x.title,url:x.foreign_landing_url,img:x.thumbnail||x.url}));
+  }
+  if(type=='news'){
+    let rss=encodeURIComponent(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-NG&gl=NG&ceid=NG:en`);
+    let d=await(await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rss}`)).json();
+    return (d.items||[]).map(x=>({title:x.title,url:x.link,description:(x.description||'').replace(/<[^>]+>/g,'').slice(0,180)}));
+  }
+  if(type=='videos')return [{title:'Watch videos about '+q,url:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),description:'Tap to watch videos.'}];
+  let results=[];
+  try{
+    let ddg=await(await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(q)}&format=json&no_html=1`)).json();
+    if(ddg.AbstractText)results.push({title:ddg.Heading||q,url:ddg.AbstractURL,description:ddg.AbstractText});
+    (ddg.RelatedTopics||[]).slice(0,8).forEach(t=>{if(t.Text&&t.FirstURL)results.push({title:t.Text.split(' - ')[0],url:t.FirstURL,description:t.Text})});
+  }catch(e){}
+  try{
+    let wiki=await(await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&format=json&srlimit=10&origin=*`)).json();
+    ((wiki.query&&wiki.query.search)||[]).forEach(x=>results.push({
+      title:x.title+' - Wikipedia',
+      url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),
+      description:x.snippet.replace(/<[^>]+>/g,'')
+    }));
+  }catch(e){}
+  return results;
+}
+function host(u){try{return new URL(u).hostname}catch{return u}}
+async function aiText(p){return await(await fetch('https://text.pollinations.ai/'+encodeURIComponent(p))).text()}
+async function aiReview(q){
+  $('aiReview').textContent='Bingo AI is reviewing...';
+  try{$('aiReview').textContent=await aiText('You are Bingo AI. Give a short clear review about: '+q)}
+  catch{$('aiReview').textContent='AI review will load with stronger network.'}
+}
+
+const cats={World:'https://news.google.com/rss?hl=en&gl=US&ceid=US:en',
+Nigeria:'https://news.google.com/rss?hl=en-NG&gl=NG&ceid=NG:en',
+Sports:'https://news.google.com/rss/search?q=sports&hl=en-NG&gl=NG&ceid=NG:en',
+Business:'https://news.google.com/rss/search?q=business+Nigeria&hl=en-NG&gl=NG&ceid=NG:en',
+Tech:'https://news.google.com/rss/search?q=technology&hl=en&gl=US&ceid=US:en'};
+$('newsTabs').innerHTML=Object.keys(cats).map((c,i)=>`<button class="${i==0?'on':''}" onclick="loadNews('${c}',this)">${c}</button>`).join('');
+async function loadNews(cat,btn){
+  document.querySelectorAll('#newsTabs button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');
+  $('news').textContent='Loading...';
+  try{
+    let d=await(await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(cats[cat]))).json();
+    let html=d.items.slice(0,10).map((n,i)=>`
+      <a class="newsItem" href="${n.link}" target="_blank">
+        <img src="${n.thumbnail||n.enclosure?.link||'https://picsum.photos/seed/bingo'+i+'/300/200'}">
+        <div><b>${n.title}</b><small>${new Date(n.pubDate).toLocaleString()} • 3 min read</small></div>
+      </a>`).join('');
+    $('news').innerHTML=html;$('exploreNews').innerHTML=html;
+  }catch{$('news').textContent='News will load with stronger network.'}
+}
+loadNews('World');setInterval(()=>loadNews('World'),3600000);
+
+async function loadRealSteps(){
+  try{
+    if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BingoNative){
+      let d=await Capacitor.Plugins.BingoNative.getSteps();
+      localStorage.steps=d.steps;
+    }
+  }catch(e){}
+  return +localStorage.steps||0;
+}
+async function loadExercise(){
+  let steps=await loadRealSteps();
+  let percent=Math.min(100,Math.round(steps/8000*100));
+  $('stepCount').textContent=steps.toLocaleString();
+  $('stepRing').style.setProperty('--p',percent+'%');
+  $('stepBar').style.width=percent+'%';
+  $('stepPercent').textContent=percent+'% of daily steps';
+  $('stepLeft').textContent=Math.max(0,8000-steps).toLocaleString()+' to go';
+}
+function plan(){
+  let w=+$('weight').value||70,g=$('goal').value;
+  $('plan').innerHTML=`Today: Walk <b>${g=='Lose weight'?8000:7000} steps</b>, drink <b>${(w*0.033).toFixed(1)}L water</b>, ${g=='Build muscle'?'20 push-ups, 20 squats':'15 squats, 10 min stretching'}.`;
+}
+
+function openTool(name){
+  showPage('tools');let b=$('toolBox');
+  if(name=='currency')b.innerHTML=`<div class="card">
+    <div class="row"><b>₦⇄$ Currency Converter</b><span style="text-align:right;color:green">● Live rates</span></div>
+    <div class="row">
+      <div><input id="amt" type="number" value="100"><select id="from"><option>USD</option><option>GBP</option><option>EUR</option><option>NGN</option></select></div>
+      <div style="flex:0;font-size:24px">⇄</div>
+      <div><input id="convOut" value="₦0" readonly><select id="to"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div>
+    </div>
+    <p id="convRate"><small>Updated just now</small></p>
+    <button class="blackBtn" onclick="convert()">Convert</button></div>`;
+  if(name=='calc')b.innerHTML=`<div class="card"><b>🧮 Calculator</b><input id="calcInput" placeholder="1500 * 12"><button class="blackBtn" onclick="calc()">=</button><p id="calcOut"></p></div>`;
+  if(name=='notes')b.innerHTML=`<div class="card"><b>📝 Notes</b><textarea id="note" rows="5">${localStorage.note||''}</textarea><button class="blackBtn" onclick="localStorage.note=document.getElementById('note').value;alert('Saved')">Save</button></div>`;
+  if(name=='weather')b.innerHTML=`<div class="card"><b>🌤️ Weather</b><p id="weather"></p><button class="blackBtn" onclick="weather()">Check Weather</button></div>`;
+  if(name=='qr')b.innerHTML=`<div class="card"><b>🔳 QR Generator</b><input id="qrText" placeholder="Text or link"><button class="blackBtn" onclick="makeQR()">Make QR</button><div id="qrBox"></div></div>`;
+  if(name=='password')b.innerHTML=`<div class="card"><b>🛡️ Password Generator</b><p id="pass"></p><button class="blackBtn" onclick="document.getElementById('pass').textContent=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2).toUpperCase()+'!2'">Generate</button></div>`;
+  b.scrollIntoView({behavior:'smooth'});
+}
+async function convert(){
+  let amt=+$('amt').value,from=$('from').value,to=$('to').value;
+  let d=await(await fetch(`https://api.frankfurter.app/latest?amount=${amt}&from=${from}&to=${to}`)).json();
+  let result=d.rates[to];
+  $('convOut').value=(to=='NGN'?'₦':'')+result.toLocaleString(undefined,{minimumFractionDigits:2});
+  $('convRate').innerHTML=`<small>1 ${from} = ${(result/amt).toLocaleString()} ${to} • Updated just now</small>`;
+}
+function calc(){try{$('calcOut').textContent=eval($('calcInput').value.replace(/[^0-9+\-*/(). ]/g,''))}catch{$('calcOut').textContent='Check numbers'}}
+function weather(){
+  navigator.geolocation.getCurrentPosition(async p=>{
+    let d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,wind_speed_10m`)).json();
+    $('weather').textContent=`🌡️ ${d.current.temperature_2m}°C • Wind ${d.current.wind_speed_10m} km/h`;
+  },()=>$('weather').textContent='Allow location');
+}
+function makeQR(){$('qrBox').innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent($('qrText').value)}">`}
+
+function scan(){$('file').click()}
+$('file').onchange=async e=>{
+  let file=e.target.files[0];if(!file)return;
+  showPage('ai');$('chat').innerHTML='<div class="chatAI">📷 Scanning...</div>';
+  if('BarcodeDetector' in window){
+    try{
+      let codes=await new BarcodeDetector().detect(await createImageBitmap(file));
+      if(codes[0]){search(codes[0].rawValue);return}
+    }catch(err){}
+  }
+  try{
+    let result=await Tesseract.recognize(file,'eng');
+    let text=result.data.text.trim().replace(/\s+/g,' ');
+    if(text.length>8){
+      window._scanText=text.slice(0,90);
+      $('chat').innerHTML=`<div class="chatAI"><b>Text found:</b><br>${text}<br><br><button class="blackBtn" onclick="search(window._scanText)">Search this inside Bingo</button></div>`;
+      return;
+    }
+  }catch(err){}
+  $('chat').innerHTML='<div class="chatAI">No QR or clear text found. Move closer and scan again.</div>';
+};
+
+function quickAI(q){$('aiQ').value=q;askAI(new Event('submit'))}
+async function askAI(e){
+  e.preventDefault();let q=$('aiQ').value.trim();if(!q)return;$('aiQ').value='';
+  $('chat').innerHTML+=`<div class="chatUser">${q}</div><div class="chatAI" id="think"><b>Bingo AI</b><br>Thinking...</div>`;
+  try{
+    let a=await aiText('You are Bingo AI. Answer clearly: '+q);
+    $('think').innerHTML='<b>Bingo AI</b> <small>Just now</small><br>'+a.replace(/\n/g,'<br>');
+  }catch{$('think').textContent='Network slow, try again'}
+  scrollTo(0,document.body.scrollHeight);
+}
+function genImage(e){
+  e.preventDefault();let q=$('imgQ').value.trim();if(!q)return;
+  $('chat').innerHTML+=`<div class="chatUser">Create a photo of ${q}</div>
+  <div class="chatAI"><b>Bingo AI</b> <small>Just now</small><br>Here's your photo.
+  <img src="https://image.pollinations.ai/prompt/${encodeURIComponent(q)}?width=1024&height=1024&nologo=true"></div>`;
+  scrollTo(0,document.body.scrollHeight);
+}
+
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;showInstall()});
+function showInstall(){
+  if(window.Capacitor)return;
+  if(matchMedia('(display-mode: standalone)').matches)return;
+  if(Date.now()-(+localStorage.installClosed||0)<3*864e5)return;
+  $('installBox').style.display='block';
+}
+function closeInstall(){$('installBox').style.display='none';localStorage.installClosed=Date.now()}
+async function installBingo(){
+  if(window.Capacitor){alert('You are already using Bingo [2] app');return}
+  if(installPrompt){
+    installPrompt.prompt();
+    let c=await installPrompt.userChoice;
+    if(c.outcome=='accepted')closeInstall();
+    installPrompt=null;
+  }else{
+    $('installBox').style.display='block';
+    $('installHelp').textContent=/iphone|ipad/i.test(navigator.userAgent)
+      ?'Tap Share → Add to Home Screen → Add'
+      :'Tap install icon in address bar, or menu → Install Bingo 2';
+  }
+}
+async function checkUpdate(manual){
+  try{
+    let d=await(await fetch('version.json?t='+Date.now())).json();
+    if(d.version!==APP_VERSION){
+      $('updateText').textContent=d.notes||'Faster loading, better privacy tools.';
+      $('updateBox').style.display='block';
+      $('updateStatus').textContent='Version '+d.version+' available';
+    }else{
+      $('updateStatus').textContent="You're on the latest version";
+      if(manual)alert('✅ Bingo [2] is up to date');
+    }
+  }catch{if(manual)alert('Could not check update')}
+}
+function updateApp(){location.reload(true)}
+
+window.addEventListener('load',()=>{
+  setTimeout(showInstall,1500);
+  setTimeout(()=>checkUpdate(false),3000);
+  loadRealSteps();
+});
+</script>
+</body></html>
