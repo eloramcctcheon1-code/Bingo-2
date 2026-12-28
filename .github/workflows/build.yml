@@ -35,7 +35,7 @@ jobs:
           import pathlib
           from PIL import Image
 
-          icon = Image.open("resources/icon.jpg").convert("RGB")
+          icon = Image.open("icon.jpg").convert("RGB")
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
