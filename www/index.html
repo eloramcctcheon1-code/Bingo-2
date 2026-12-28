@@ -6,168 +6,162 @@
 <title>Bingo 2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#f3ead8;--card:#fffaf0;--soft:#f7ecd7;--line:#e2d3b8;--text:#17130c;--muted:#7a6f5c;--blue:#1a73e8;--green:#16a34a}
-body.dark{--bg:#000;--card:#0a0a0a;--soft:#161616;--line:#2b2b2b;--text:#c9c9c9;--muted:#8f8f8f}
+:root{--bg:#f7f0de;--card:rgba(255,255,255,.92);--soft:#fff;--line:rgba(0,0,0,.08);--text:#111;--muted:#6f6a5f;--green:#16a34a}
+body.dark{--bg:#050505;--card:rgba(28,30,36,.94);--soft:#1c1e24;--line:rgba(255,255,255,.09);--text:#f2f2f2;--muted:#a8a8a8}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input{font:inherit;color:inherit}
-.app{max-width:520px;margin:auto;min-height:100vh;background-color:#f7efdb;background-image:url('paper.jpg');background-size:cover;background-position:center;background-attachment:fixed;padding:0 18px 110px}
-body.dark .app{background:#000;background-image:none}
-#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background-color:#f7efdb;background-image:url('paper.jpg');background-size:cover;background-position:center;animation:splashOut .45s ease 1.05s forwards}
-body.dark #splash{background:#000;background-image:none}
+.app{position:relative;max-width:520px;margin:auto;min-height:100vh;padding:14px 18px 104px;overflow:hidden}
+.app::before{content:'';position:fixed;inset:0;max-width:520px;margin:auto;background-color:#f7f0de;background-image:url('paper.jpg');background-size:520px auto;background-position:top center;background-repeat:repeat-y;z-index:-1}
+body.dark .app::before{background-color:#050505;filter:invert(1) brightness(.32) contrast(1.15)}
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#f7f0de url('paper.jpg') top center/520px auto repeat-y;animation:splashOut .45s ease 1.05s forwards}
+body.dark #splash{background:#050505}
 .logo2{display:grid;place-items:center;width:1.02em;height:1.02em;border-radius:.22em;background:#000;color:#fff;letter-spacing:0;line-height:1;padding-bottom:.04em}
-body.dark .logo2{background:#c9c9c9;color:#000}
-#splash .logo2{font-size:118px;font-weight:900;animation:splashLogo .85s cubic-bezier(.2,.9,.25,1) both}
-@keyframes splashLogo{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:scale(1)}}
+body.dark .logo2{background:#fff;color:#000}
+#splash .logo2{font-size:118px;font-weight:900;animation:pop .85s cubic-bezier(.2,.9,.25,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:scale(1)}}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
-header{animation:slideDown .55s ease .95s both}.hero{animation:riseIn .6s ease 1.05s both}
-#page-home .search{animation:searchIn .6s ease 1.18s both,glowMove 5s linear 1.8s infinite}
-.chips{animation:riseIn .55s ease 1.3s both}.dataCard{animation:riseIn .6s ease 1.42s both}
-nav{animation:navUp .55s ease 1.25s both}#aiBtn{animation:aiPop .5s cubic-bezier(.2,1.4,.4,1) 1.55s both}
-@keyframes slideDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
-@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes searchIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.topBar{animation:down .55s ease .95s both}.hero{animation:rise .6s ease 1.05s both}
+.search{animation:rise .6s ease 1.18s both}.chips{animation:rise .55s ease 1.3s both}
+nav{animation:navUp .55s ease 1.25s both}#aiBtn{animation:pop .5s cubic-bezier(.2,1.4,.4,1) 1.55s both}
+@keyframes down{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes navUp{from{opacity:0;transform:translate(-50%,28px)}to{opacity:1;transform:translate(-50%,0)}}
-@keyframes aiPop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
-.page{display:none}.page.active{display:block;animation:pageIn .35s ease both}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px;background:rgba(255,250,238,.88);backdrop-filter:blur(8px)}
-body.dark header{background:rgba(0,0,0,.92)}
-.headerLogo{display:flex;align-items:center;gap:5px;font-size:24px;font-weight:900;letter-spacing:-1.5px;color:#111}
-.headerLogo .logo2{font-size:22px}body.dark .headerLogo{color:#c9c9c9}
-.iconBtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,252,244,.85);font-size:19px}
-body.dark .iconBtn{background:#111}
-.hero{text-align:center;border-bottom:4px double var(--text);padding:26px 0 16px;margin-bottom:18px}
-.heroTitle{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(58px,17vw,78px);font-weight:900;letter-spacing:-4px;line-height:1;color:#111}
-.heroTitle .logo2{font-size:.92em}body.dark .heroTitle{color:#c9c9c9}
-.hero p{font-size:17px;font-weight:600;color:#222;margin:10px 0 0}body.dark .hero p{color:#8f8f8f}
-.paperDate{font-family:Georgia,serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--text);border-bottom:1px solid var(--text);padding:7px 4px;margin-top:14px}
-.search{display:flex;align-items:center;gap:10px;padding:15px 17px;border-radius:999px;border:2px solid transparent;background:linear-gradient(rgba(255,252,244,.94),rgba(255,252,244,.94)) padding-box,linear-gradient(120deg,#ff5f6d,#ffc371,#47e6a3,#3aa0ff,#a55cff,#ff5f6d) border-box;background-size:100% 100%,300% 300%}
-body.dark .search{background:linear-gradient(#111,#111) padding-box,linear-gradient(120deg,#ff5f6d,#ffc371,#47e6a3,#3aa0ff,#a55cff,#ff5f6d) border-box;background-size:100% 100%,300% 300%}
-.search:focus-within{box-shadow:0 0 14px rgba(255,95,109,.45),0 0 22px rgba(58,160,255,.4),0 0 30px rgba(165,92,255,.35)}
-.search input{flex:1;border:0;outline:0;background:transparent;min-width:0}.searchIcon{font-size:24px;line-height:1}
-@keyframes glowMove{0%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}100%{background-position:0 0,0% 50%}}
-.chips{display:flex;gap:8px;overflow:auto;padding:14px 0 4px;scrollbar-width:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,252,244,.85);border-radius:999px;padding:9px 14px;font-weight:700}
-body.dark .chip{background:#141414}
-.dataCard{background:rgba(255,252,244,.88);border:2px solid var(--text);border-radius:20px;padding:18px;margin:20px 0;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
-body.dark .dataCard{background:#0d0d0d;box-shadow:5px 5px 0 #2b2b2b}
-.dataTop{display:flex;justify-content:space-between;align-items:center;font-family:Georgia,serif;font-size:18px;font-weight:900}
-#dataToggle{border:0;border-radius:999px;padding:8px 18px;font-weight:900;background:var(--green);color:#fff}#dataToggle.off{background:#888}
-.saved{font-family:Georgia,serif;font-size:34px;font-weight:900;text-align:center;margin-top:14px}
-.savedMoney{text-align:center;color:var(--green);font-weight:800;margin:4px 0 16px}
-.dataModes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.dataModes button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 4px;font-weight:800}
-.dataModes button small{color:var(--muted)}.dataModes button.active{background:var(--text);color:var(--bg)}
-.dataModes button.active small{color:inherit;opacity:.75}body.liteMode .newsItem img{display:none}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;border-top:2px solid var(--text);border-bottom:1px solid var(--line);padding:9px 0 7px;margin:30px 0 14px}
-.sectionHead h2{font-family:Georgia,serif;font-size:22px;text-transform:uppercase;margin:0}
-.sectionHead span{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:13px}
-.sites{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;text-align:center;font-size:13px;font-weight:700}
-.siteIcon{width:58px;height:58px;margin:0 auto 7px;border-radius:18px;border:2px solid var(--line);background:rgba(255,252,244,.92);display:grid;place-items:center;font-size:26px;font-weight:900}
-body.dark .siteIcon{background:#141414}
-.card,.shop{background:rgba(255,252,244,.82);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-body.dark .card,body.dark .shop{background:#0d0d0d}
-.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shop{text-align:center;font-weight:900;font-size:17px}
-.shopIcon{width:62px;height:62px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900}
-.shop.jumia{color:#f68b1e}.shop.jumia .shopIcon{background:rgba(246,139,30,.16);border:2px solid #f68b1e}
-.shop.temu{color:#fb7701}.shop.temu .shopIcon{background:rgba(251,119,1,.16);border:2px solid #fb7701}
-.shop.konga{color:#ed017f}.shop.konga .shopIcon{background:rgba(237,1,127,.13);border:2px solid #ed017f}
-.shop.jiji{color:#3db83a}.shop.jiji .shopIcon{background:rgba(61,184,58,.14);border:2px solid #3db83a}
-.toolsRow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:12px;font-weight:700}
-.toolIcon{height:58px;border-radius:16px;background:rgba(255,252,244,.88);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;font-weight:900;font-family:Georgia,serif;margin-bottom:6px}
-body.dark .toolIcon{background:#141414}
+.page{display:none}.page.active{display:block;animation:rise .35s ease both}
+.topBar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:34px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.pill.circle{width:44px;height:44px;padding:0;border-radius:50%;font-size:19px}
+.hero{text-align:center;margin-bottom:28px}
+.heroTitle{display:flex;align-items:center;justify-content:center;gap:9px;font-size:clamp(60px,17vw,80px);font-weight:900;letter-spacing:-4px;line-height:1}
+.heroTitle .logo2{font-size:.94em}
+.hero p{font-size:17px;color:var(--muted);margin:12px 0 0}
+.search{display:flex;align-items:center;gap:11px;padding:9px 10px 9px 18px;border-radius:18px;border:1px solid var(--line);background:var(--soft);box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.search:focus-within{border-color:#bbb;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.search input{flex:1;border:0;outline:0;background:transparent;min-width:0;font-size:17px}
+.searchIcon{font-size:25px}.mic{font-size:21px;color:var(--muted)}
+.scan{width:44px;height:44px;border:0;border-radius:12px;background:#111;color:#fff;font-size:20px}
+body.dark .scan{background:#fff;color:#000}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 2px;font-weight:700;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.dataStrip{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-bottom:6px}
+.dataStrip b{font-size:15px}.dataStrip span{color:var(--green);font-weight:900}
+#dataToggle{border:0;border-radius:999px;padding:7px 14px;background:var(--green);color:#fff;font-weight:900}
+#dataToggle.off{background:#888}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 16px}
+.sectionHead h2{font-size:23px;margin:0;letter-spacing:-.5px}.sectionHead span{color:var(--muted);font-size:15px}
+.sites{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-weight:600}
+.siteIcon{width:72px;height:72px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.1)}
+.yt{color:#fff;background:#ff0000;font-size:28px}.ig{color:#fff;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.x{background:#000;color:#fff}.wiki{background:#fff;color:#111;font-family:Georgia,serif}
+.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(0,0,0,.06);position:relative}
+.shop b{font-size:26px;letter-spacing:-1px}.shop p{color:var(--muted);margin:7px 0 0;font-size:14px}
+.shop:after{content:'›';position:absolute;right:16px;top:34px;font-size:28px;color:var(--muted)}
+.jumia{color:#f68b1e}.temu{color:#fb7701}
+.toolsRow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-weight:600}
+.toolIcon{width:68px;height:68px;margin:0 auto 9px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;font-weight:900;box-shadow:0 3px 14px rgba(0,0,0,.06)}
 .tabs{display:flex;gap:8px;overflow:auto;margin-bottom:8px}
-.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-family:Georgia,serif;font-weight:800}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:800}
 .tabs button.active{background:var(--text);color:var(--bg)}
-.newsItem{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:15px 0}
-.newsItem img{width:96px;height:76px;object-fit:cover;border-radius:4px;filter:sepia(.18)}
-.newsItem b{font-family:Georgia,serif;font-size:17px;line-height:1.3;display:block}
-.newsItem small{font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.primary{width:100%;border:0;border-radius:14px;padding:14px;background:var(--text);color:var(--bg);font-weight:900;margin-top:12px}
+.newsItem{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:11px}
+body.liteMode .newsItem img{display:none}
+.newsItem img{width:92px;height:74px;object-fit:cover;border-radius:12px}
+.newsItem b{font-size:16px;line-height:1.35;display:block}.newsItem small{color:var(--muted);text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.primary{width:100%;border:0;border-radius:14px;padding:14px;background:var(--text);color:var(--bg);font-weight:900;margin-top:12px}
 .switch{width:56px;height:32px;border-radius:999px;border:0;background:#bbb;position:relative;flex:0 0 auto}
 .switch:after{content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
 .switch.on{background:var(--green)}.switch.on:after{left:27px}
 .wallGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
-.wallGrid button{height:92px;border:2px solid var(--line);border-radius:16px;background-size:cover;background-position:center;font-weight:800;font-size:13px;color:#111;text-shadow:0 1px 6px #fff}
-.wallGrid button.active{border-color:var(--blue);outline:3px solid rgba(26,115,232,.25)}
-.chat{padding:14px;border-radius:16px;margin:10px 0;line-height:1.5}
-.chatAI{background:rgba(255,252,244,.88);border:1px solid var(--line)}body.dark .chatAI{background:#111}
-h1.pageTitle{font-family:Georgia,serif;text-transform:uppercase;border-bottom:4px double var(--text);padding-bottom:12px}
-nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(500px,calc(100% - 24px));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,250,238,.94);border:1px solid var(--line);border-radius:24px;padding:16px 4px;backdrop-filter:blur(10px)}
-body.dark nav{background:rgba(10,10,10,.96)}
-nav button{border:0;background:transparent;font-size:13px;font-weight:800;color:var(--muted)}
-nav button.active{color:var(--text);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-#aiBtn{position:fixed;right:18px;bottom:96px;z-index:31;width:58px;height:58px;border-radius:50%;border:2px solid var(--text);background:var(--text);color:var(--bg);font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:1000;font-weight:700;white-space:nowrap}
+.wallGrid button{height:92px;border:2px solid var(--line);border-radius:16px;background-size:cover;background-position:center;font-weight:800;font-size:13px;color:#111}
+.chat{padding:14px;border-radius:16px;margin:10px 0;line-height:1.5}.chatAI{background:var(--card);border:1px solid var(--line)}
+h1.pageTitle{font-size:32px;letter-spacing:-1px}
+nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:11px 8px 16px;backdrop-filter:blur(12px)}
+nav button{border:0;background:transparent;font-size:13px;font-weight:700;color:var(--muted)}
+nav button span{display:block;font-size:23px;margin-bottom:3px}nav button.active{color:var(--text)}
+#aiBtn{position:fixed;right:18px;bottom:102px;z-index:31;width:66px;height:66px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#5aa7ff,#174ea6);color:#fff;font-weight:900;font-size:18px;box-shadow:0 10px 26px rgba(23,78,166,.45)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:1000;font-weight:700;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
 <body>
 <div id="splash"><span class="logo2">2</span></div>
 <div class="app">
-<header><div class="headerLogo">Bingo<span class="logo2">2</span></div><div><button class="iconBtn" onclick="toggleDark()">◐</button> <button class="iconBtn" onclick="showPage('settings')">☰</button></div></header>
 <section id="page-home" class="page active">
-<div class="hero"><div class="heroTitle">Bingo<span class="logo2">2</span></div><p>Fast browsing. Light on data.</p><div class="paperDate" id="paperDate"></div></div>
-<form class="search" onsubmit="doSearch(event,'homeQ')"><span class="searchIcon">⌕</span><input id="homeQ" placeholder="Search or type website"></form>
-<div class="chips" id="chips"></div>
-<div class="dataCard"><div class="dataTop"><span>Data Saver</span><button id="dataToggle" onclick="toggleData()">ON</button></div>
-<div class="saved"><span id="savedMB">0.0</span> MB saved today</div><div class="savedMoney" id="savedMoney">≈ ₦0 saved</div>
-<div class="dataModes"><button data-mode="lite" onclick="setDataMode('lite')">Lite<br><small>Max saving</small></button><button data-mode="balanced" onclick="setDataMode('balanced')">Balanced<br><small>Recommended</small></button><button data-mode="full" onclick="setDataMode('full')">Full<br><small>No saving</small></button></div></div>
-<div class="sectionHead"><h2>Popular Sites</h2><span>Quick open</span></div><div class="sites" id="sites"></div>
-<div class="sectionHead"><h2>Shop & Save</h2><span>Nigeria</span></div><div class="shopGrid" id="shops"></div>
-<div class="sectionHead"><h2>Tools</h2><span onclick="showPage('tools')">See all</span></div><div class="toolsRow" id="toolsRow"></div>
-<div class="sectionHead"><h2>Today's News</h2><span id="newsLocation">Finding location...</span></div><div class="tabs" id="newsTabs"></div><div id="news"></div>
+<div class="topBar"><button class="pill" onclick="toast('Private mode')">◉ Private</button><button class="pill" onclick="showPage('tools')">Tools</button><button class="pill circle" onclick="showPage('settings')">⚙</button></div>
+<div class="hero"><div class="heroTitle">Bingo<span class="logo2">2</span></div><p>Fast browsing. Light on data.</p></div>
+<form class="search" onsubmit="doSearch(event,'homeQ')"><span class="searchIcon">⌕</span><input id="homeQ" placeholder="Search inside Bingo"><span class="mic">🎙</span><button class="scan" type="button" onclick="toast('Scan coming soon')">▦</button></form>
+<div class="chips"><button class="chip" onclick="document.getElementById('homeQ').focus()">Search</button><button class="chip" onclick="showPage('explore')">Discover</button><button class="chip" onclick="toast('No downloads yet')">Downloads</button><button class="chip" onclick="toast('No saved pages yet')">Saved</button></div>
+<div class="dataStrip"><div><b>Data Saver</b><br><span id="savedText">0.0 MB saved today</span></div><button id="dataToggle" onclick="toggleData()">ON</button></div>
+<div class="sectionHead"><h2>Popular Sites</h2><span onclick="showPage('explore')">See all ›</span></div>
+<div class="sites">
+<div onclick="openUrl('https://youtube.com')"><div class="siteIcon yt">▶</div>YouTube</div>
+<div onclick="openUrl('https://instagram.com')"><div class="siteIcon ig">◎</div>Instagram</div>
+<div onclick="openUrl('https://x.com')"><div class="siteIcon x">X</div>X</div>
+<div onclick="openUrl('https://wikipedia.org')"><div class="siteIcon wiki">W</div>Wikipedia</div>
+</div>
+<div class="sectionHead"><h2>Shop and Save</h2><span>See all ›</span></div>
+<div class="shopGrid">
+<div class="shop" onclick="openUrl('https://jumia.com.ng')"><b class="jumia">jumia</b><p>Deals from ₦999</p></div>
+<div class="shop" onclick="openUrl('https://temu.com')"><b class="temu">Temu</b><p>Low prices, daily picks</p></div>
+</div>
+<div class="sectionHead"><h2>Tools</h2><span onclick="showPage('tools')">See all ›</span></div>
+<div class="toolsRow">
+<div onclick="openUrl('https://www.google.com/search?q=dollar+to+naira')"><div class="toolIcon">₦/$</div>Currency</div>
+<div onclick="toast('Exercise coming soon')"><div class="toolIcon">Run</div>Exercise</div>
+<div onclick="openUrl('https://www.google.com/search?q=calculator')"><div class="toolIcon">123</div>Calculator</div>
+<div onclick="toast('Notes coming soon')"><div class="toolIcon">Note</div>Notes</div>
+</div>
+<div class="sectionHead"><h2>Today's News</h2><span id="newsLocation">Finding location...</span></div>
+<div class="tabs" id="newsTabs"></div><div id="news"></div>
 </section>
-<section id="page-explore" class="page"><h1 class="pageTitle">Explore</h1><form class="search" onsubmit="doSearch(event,'exploreQ')"><span class="searchIcon">⌕</span><input id="exploreQ" placeholder="Search the web"></form><div class="sectionHead"><h2>Popular Sites</h2><span>All</span></div><div class="sites" id="sites2"></div></section>
+
+<section id="page-explore" class="page"><h1 class="pageTitle">Explore</h1><form class="search" onsubmit="doSearch(event,'exploreQ')"><span class="searchIcon">⌕</span><input id="exploreQ" placeholder="Search inside Bingo"></form><div class="sectionHead"><h2>Popular Sites</h2><span>All</span></div><div class="sites" id="sites2"></div></section>
+<section id="page-tabs" class="page"><h1 class="pageTitle">Tabs</h1><div class="card"><b>Home tab</b><p style="color:var(--muted)">1 tab open</p><button class="primary" onclick="showPage('home')">Go to Home</button></div></section>
 <section id="page-tools" class="page"><h1 class="pageTitle">Tools</h1><div id="toolsList"></div></section>
 <section id="page-ai" class="page"><h1 class="pageTitle">Bingo AI</h1><div id="chatBox"><div class="chat chatAI">Ask me anything. I will answer short and clear to save your data.</div></div><form class="search" onsubmit="askAI(event)"><input id="aiQ" placeholder="Ask Bingo AI"><button style="border:0;background:transparent;font-size:20px">➤</button></form></section>
 <section id="page-settings" class="page"><h1 class="pageTitle">Settings</h1>
-<div class="sectionHead"><h2>Theme</h2><span>Wallpaper</span></div>
-<div class="card"><b>App wallpaper</b><p style="color:var(--muted)">Choose a theme or use your own picture from gallery.</p>
-<div class="wallGrid"><button onclick="setWallpaper('paper.jpg',this)" style="background-image:url(paper.jpg)">Milky Paper</button><button onclick="setWallpaper('',this)" style="background:#fffaf0">Milky</button><button onclick="setWallpaper('gradient1',this)" style="background:linear-gradient(135deg,#ff9a9e,#a18cd1)">Sunset</button><button onclick="setWallpaper('gradient2',this)" style="background:linear-gradient(135deg,#89f7fe,#66a6ff)">Ocean</button><button onclick="setWallpaper('gradient3',this)" style="background:linear-gradient(135deg,#0f2027,#2c5364);color:#fff">Night</button><button onclick="wallFile.click()" style="background:var(--soft)">My Picture</button></div>
-<input id="wallFile" type="file" accept="image/*" hidden><button class="primary" onclick="setWallpaper('paper.jpg')">Reset to Milky Paper</button></div>
-<div class="card"><div class="row"><div><b>Dark mode</b><p style="color:var(--muted);margin:4px 0">Black background, ash text</p></div><button id="darkSwitch" class="switch" onclick="toggleDark()"></button></div></div>
-<div class="card"><div class="row"><div><b>Data Saver</b><p style="color:var(--muted);margin:4px 0" id="dataSettingText">Balanced mode</p></div><button id="dataSwitch" class="switch on" onclick="toggleData()"></button></div></div>
-<div class="card"><b>About Bingo 2</b><p style="color:var(--muted)">Fast browsing. Light on data. Made for Nigeria.</p></div>
+<div class="card"><div class="row"><div><b>Dark mode</b><p style="color:var(--muted);margin:4px 0">Black doodle, white text</p></div><button id="darkSwitch" class="switch" onclick="toggleDark()"></button></div></div>
+<div class="card"><b>Theme wallpaper</b><p style="color:var(--muted)">Default is milky doodle. Choose another or use your picture.</p>
+<div class="wallGrid"><button onclick="setWallpaper('paper.jpg')" style="background-image:url(paper.jpg)">Doodle</button><button onclick="setWallpaper('')" style="background:#f7f0de">Milky</button><button onclick="wallFile.click()" style="background:#fff">My Picture</button></div>
+<input id="wallFile" type="file" accept="image/*" hidden></div>
+<div class="card"><div class="row"><div><b>Data Saver</b><p style="color:var(--muted);margin:4px 0" id="dataSettingText">Balanced mode</p></div><button id="dataSwitch" class="switch on" onclick="toggleData()"></button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px"><button class="chip" onclick="setDataMode('lite')">Lite</button><button class="chip" onclick="setDataMode('balanced')">Balanced</button><button class="chip" onclick="setDataMode('full')">Full</button></div></div>
+<div class="card"><b>About Bingo 2</b><p style="color:var(--muted)">Fast browsing. Light on data.</p></div>
 </section>
 </div>
 <button id="aiBtn" onclick="showPage('ai')">AI</button>
-<nav id="bottomNav"><button data-page="home" class="active" onclick="showPage('home')">Home</button><button data-page="explore" onclick="showPage('explore')">Explore</button><button data-page="tools" onclick="showPage('tools')">Tools</button><button data-page="ai" onclick="showPage('ai')">AI</button><button data-page="settings" onclick="showPage('settings')">Settings</button></nav>
+<nav id="bottomNav"><button data-page="home" class="active" onclick="showPage('home')"><span>⌂</span>Home</button><button data-page="explore" onclick="showPage('explore')"><span>◎</span>Explore</button><button data-page="tabs" onclick="showPage('tabs')"><span>▦</span>Tabs</button><button data-page="settings" onclick="showPage('settings')"><span>•••</span>Menu</button></nav>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'})}
-$('paperDate').textContent=new Date().toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • Nigeria Edition • Free';
-function renderDark(){document.body.classList.toggle('dark',localStorage.dark==='1');$('darkSwitch').classList.toggle('on',localStorage.dark==='1');if(localStorage.dark!=='1')applyWallpaper(localStorage.wallpaper||'paper.jpg')}
+function renderDark(){document.body.classList.toggle('dark',localStorage.dark==='1');$('darkSwitch').classList.toggle('on',localStorage.dark==='1')}
 function toggleDark(){localStorage.dark=localStorage.dark==='1'?'0':'1';renderDark();toast(localStorage.dark==='1'?'Dark mode ON':'Light mode ON')}
+renderDark();
 let dataOn=localStorage.dataOn!=='0',dataMode=localStorage.dataMode||'balanced',savedToday=+(localStorage['saved_'+new Date().toDateString()]||0);
-function renderData(){$('dataToggle').textContent=dataOn?'ON':'OFF';$('dataToggle').classList.toggle('off',!dataOn);$('dataSwitch').classList.toggle('on',dataOn);$('savedMB').textContent=savedToday.toFixed(1);$('savedMoney').textContent='≈ ₦'+Math.round(savedToday*1.5)+' saved';$('dataSettingText').textContent=dataOn?dataMode[0].toUpperCase()+dataMode.slice(1)+' mode':'Off';document.querySelectorAll('.dataModes button').forEach(b=>b.classList.toggle('active',b.dataset.mode===dataMode));document.body.classList.toggle('liteMode',dataOn&&dataMode==='lite')}
+function renderData(){$('dataToggle').textContent=dataOn?'ON':'OFF';$('dataToggle').classList.toggle('off',!dataOn);$('dataSwitch').classList.toggle('on',dataOn);$('savedText').textContent=savedToday.toFixed(1)+' MB saved today • ≈ ₦'+Math.round(savedToday*1.5);$('dataSettingText').textContent=dataOn?dataMode[0].toUpperCase()+dataMode.slice(1)+' mode':'Off';document.body.classList.toggle('liteMode',dataOn&&dataMode==='lite')}
 function toggleData(){dataOn=!dataOn;localStorage.dataOn=dataOn?'1':'0';renderData();toast(dataOn?'Data Saver ON':'Data Saver OFF')}
-function setDataMode(m){dataMode=m;localStorage.dataMode=m;dataOn=m!=='full';localStorage.dataOn=dataOn?'1':'0';renderData();toast(m==='lite'?'Lite: maximum saving':m==='balanced'?'Balanced: recommended':'Full: no saving')}
+function setDataMode(m){dataMode=m;localStorage.dataMode=m;dataOn=m!=='full';localStorage.dataOn=dataOn?'1':'0';renderData();toast(m+' mode')}
 function addSaving(mb){if(!dataOn)return;savedToday+=mb;localStorage['saved_'+new Date().toDateString()]=savedToday;renderData()}
 renderData();
 function openUrl(url){addSaving(dataMode==='lite'?2.4:1.2);window.open(url,'_blank')}
 function doSearch(e,id){e.preventDefault();const q=$(id).value.trim();if(!q)return;openUrl(/^https?:\/\//.test(q)||/\.\w+$/.test(q)?(q.startsWith('http')?q:'https://'+q):'https://www.google.com/search?q='+encodeURIComponent(q))}
-const SITES=[['Y','YouTube','https://youtube.com','#ff0000'],['W','WhatsApp','https://web.whatsapp.com','#128c4a'],['f','Facebook','https://facebook.com','#1877f2'],['◎','Instagram','https://instagram.com','#e1306c'],['X','X','https://x.com','#111111'],['♪','TikTok','https://tiktok.com','#111111'],['G','Google','https://google.com','#4285f4'],['M','Gmail','https://mail.google.com','#ea4335']];
-const siteHTML=SITES.map(s=>`<div onclick="openUrl('${s[2]}')"><div class="siteIcon" style="color:${s[3]};border-color:${s[3]}">${s[0]}</div>${s[1]}</div>`).join('');
-$('sites').innerHTML=siteHTML;$('sites2').innerHTML=siteHTML;
-$('chips').innerHTML=['News','Football','JAMB','WAEC','Jobs','Movies','Music','Weather'].map(c=>`<button class="chip" onclick="openUrl('https://www.google.com/search?q=${c}+Nigeria')">${c}</button>`).join('');
-$('shops').innerHTML=[['J','Jumia','https://jumia.com.ng','jumia'],['K','Konga','https://konga.com','konga'],['Ji','Jiji','https://jiji.ng','jiji'],['T','Temu','https://temu.com','temu']].map(s=>`<div class="shop ${s[3]}" onclick="openUrl('${s[2]}')"><div class="shopIcon">${s[0]}</div>${s[1]}</div>`).join('');
-const TOOLS=[['123','Calculator','https://www.google.com/search?q=calculator'],['°C','Weather','https://www.google.com/search?q=weather+Nigeria'],['₦','Exchange','https://www.google.com/search?q=dollar+to+naira'],['FT','Scores','https://www.google.com/search?q=football+scores'],['N','News','https://news.google.com'],['J','JAMB','https://jamb.gov.ng'],['Job','Jobs','https://www.google.com/search?q=jobs+Nigeria'],['Map','Maps','https://maps.google.com']];
-$('toolsRow').innerHTML=TOOLS.slice(0,4).map(t=>`<div onclick="openUrl('${t[2]}')"><div class="toolIcon">${t[0]}</div>${t[1]}</div>`).join('');
+const SITES=[['Y','YouTube','https://youtube.com','#ff0000'],['W','WhatsApp','https://web.whatsapp.com','#128c4a'],['f','Facebook','https://facebook.com','#1877f2'],['◎','Instagram','https://instagram.com','#e1306c'],['X','X','https://x.com','#111'],['♪','TikTok','https://tiktok.com','#111'],['G','Google','https://google.com','#4285f4'],['W','Wikipedia','https://wikipedia.org','#111']];
+$('sites2').innerHTML=SITES.map(s=>`<div onclick="openUrl('${s[2]}')"><div class="siteIcon" style="color:${s[3]}">${s[0]}</div>${s[1]}</div>`).join('');
+const TOOLS=[['₦/$','Currency','https://www.google.com/search?q=dollar+to+naira'],['Run','Exercise','https://www.google.com/search?q=exercise+at+home'],['123','Calculator','https://www.google.com/search?q=calculator'],['Note','Notes','https://keep.google.com'],['°C','Weather','https://www.google.com/search?q=weather+Nigeria'],['FT','Scores','https://www.google.com/search?q=football+scores'],['J','JAMB','https://jamb.gov.ng'],['Job','Jobs','https://www.google.com/search?q=jobs+Nigeria']];
 $('toolsList').innerHTML=TOOLS.map(t=>`<div class="card row" onclick="openUrl('${t[2]}')"><b>${t[0]} &nbsp; ${t[1]}</b><span>›</span></div>`).join('');
 let userCountry='Nigeria',userCode='NG';
-async function findCountry(){try{const r=await fetch('https://ipapi.co/json/');const d=await r.json();if(d.country_name){userCountry=d.country_name;userCode=d.country_code}}catch(e){}$('newsLocation').textContent=userCountry+' • Top News';loadNews('Top')}
-function newsQuery(cat){if(cat==='Top')return userCountry+' top news today';if(cat==='World')return 'world news today';if(cat==='Sports')return 'world sports news today football';if(cat==='Business')return 'world business news today economy';if(cat==='Entertainment')return 'world entertainment news today movies music';return cat+' news today'}
-async function loadNews(cat){document.querySelectorAll('#newsTabs button').forEach(b=>b.classList.toggle('active',b.textContent===cat));$('newsLocation').textContent=cat==='Top'?userCountry+' • Top News':'Worldwide';$('news').innerHTML='<div class="newsItem"><div><small>Loading</small><b>Loading news...</b></div></div>';addSaving(.3);const q=encodeURIComponent(newsQuery(cat));const rss=`https://news.google.com/rss/search?q=${q}&hl=en-${userCode}&gl=${userCode}&ceid=${userCode}:en`;const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);try{const r=await fetch(api);const d=await r.json();if(!d.items||!d.items.length)throw 0;$('news').innerHTML=d.items.slice(0,12).map((n,i)=>{const title=n.title.replace(/ - [^-]+$/,'');const source=(n.title.match(/ - ([^-]+)$/)||[])[1]||'World News';const img=n.thumbnail||n.enclosure?.link||`https://picsum.photos/seed/bingo${cat}${i}/200/160`;const date=new Date(n.pubDate).toLocaleDateString('en-NG',{day:'numeric',month:'short'});return `<div class="newsItem" onclick="openUrl('${n.link}')"><img src="${img}" onerror="this.src='https://picsum.photos/seed/bingo${i}/200/160'"><div><small>${source} • ${date}</small><b>${title}</b><small>Tap to read • Data Saver ON</small></div></div>`}).join('')}catch(e){$('news').innerHTML=`<div class="newsItem" onclick="openUrl('https://news.google.com/search?q=${q}')"><div><small>No connection</small><b>Tap to open ${cat} news</b></div></div>`}}
+async function findCountry(){try{const r=await fetch('https://ipapi.co/json/');const d=await r.json();if(d.country_name){userCountry=d.country_name;userCode=d.country_code}}catch(e){}loadNews('Top')}
+function newsQuery(c){return c==='Top'?userCountry+' top news today':c==='World'?'world news today':c==='Sports'?'world sports news today football':c==='Business'?'world business news today':'world entertainment news today'}
+async function loadNews(cat){document.querySelectorAll('#newsTabs button').forEach(b=>b.classList.toggle('active',b.textContent===cat));$('newsLocation').textContent=cat==='Top'?userCountry:'Worldwide';$('news').innerHTML='<div class="newsItem"><div><small>Loading</small><b>Loading news...</b></div></div>';const q=encodeURIComponent(newsQuery(cat));const rss=`https://news.google.com/rss/search?q=${q}&hl=en-${userCode}&gl=${userCode}&ceid=${userCode}:en`;try{const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));const d=await r.json();if(!d.items?.length)throw 0;$('news').innerHTML=d.items.slice(0,10).map((n,i)=>{const title=n.title.replace(/ - [^-]+$/,'');const source=(n.title.match(/ - ([^-]+)$/)||[])[1]||'News';const img=n.thumbnail||n.enclosure?.link||`https://picsum.photos/seed/bingo${i}/200/160`;return `<div class="newsItem" onclick="openUrl('${n.link}')"><img src="${img}" onerror="this.src='https://picsum.photos/seed/bingo${i}/200/160'"><div><small>${source}</small><b>${title}</b></div></div>`}).join('')}catch(e){$('news').innerHTML=`<div class="newsItem" onclick="openUrl('https://news.google.com/search?q=${q}')"><div><small>No connection</small><b>Tap to open ${cat} news</b></div></div>`}}
 $('newsTabs').innerHTML=['Top','World','Sports','Business','Entertainment'].map(c=>`<button onclick="loadNews('${c}')">${c}</button>`).join('');findCountry();
-function askAI(e){e.preventDefault();const q=$('aiQ').value.trim();if(!q)return;$('chatBox').innerHTML+=`<div class="chat" style="background:var(--text);color:var(--bg)">${q}</div><div class="chat chatAI">Short answer for: <b>${q}</b><br><button class="primary" onclick="openUrl('https://www.google.com/search?q=${encodeURIComponent(q)}')">Open full answer</button></div>`;$('aiQ').value='';addSaving(.6)}
-function applyWallpaper(v){const app=document.querySelector('.app');if(document.body.classList.contains('dark')){app.style.backgroundImage='none';return}if(!v){app.style.backgroundImage='none';app.style.backgroundColor='#fffaf0'}else if(v==='gradient1')app.style.backgroundImage='linear-gradient(135deg,#ff9a9e,#fecfef,#a18cd1)';else if(v==='gradient2')app.style.backgroundImage='linear-gradient(135deg,#89f7fe,#66a6ff)';else if(v==='gradient3')app.style.backgroundImage='linear-gradient(135deg,#0f2027,#203a43,#2c5364)';else app.style.backgroundImage=`url("${v}")`;app.style.backgroundSize='cover';app.style.backgroundPosition='center';app.style.backgroundAttachment='fixed'}
-function setWallpaper(v,btn){localStorage.wallpaper=v;applyWallpaper(v);document.querySelectorAll('.wallGrid button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');toast('Wallpaper changed')}
+function askAI(e){e.preventDefault();const q=$('aiQ').value.trim();if(!q)return;$('chatBox').innerHTML+=`<div class="chat" style="background:var(--text);color:var(--bg)">${q}</div><div class="chat chatAI">Short answer for: <b>${q}</b><br><button class="primary" onclick="openUrl('https://www.google.com/search?q=${encodeURIComponent(q)}')">Open full answer</button></div>`;$('aiQ').value=''}
+function setWallpaper(v){localStorage.wallpaper=v;applyWallpaper();toast('Wallpaper changed')}
+function applyWallpaper(){const v=localStorage.wallpaper;document.getElementById('wallStyle')?.remove();if(v===undefined||v==='paper.jpg')return;const s=document.createElement('style');s.id='wallStyle';s.textContent=v?`.app::before{background-image:url("${v}")}`:`.app::before{background-image:none}`;document.head.appendChild(s)}
 $('wallFile').onchange=()=>{const f=$('wallFile').files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,900/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);setWallpaper(c.toDataURL('image/jpeg',.82))};img.src=URL.createObjectURL(f)};
-renderDark();applyWallpaper(localStorage.wallpaper||'paper.jpg');
+applyWallpaper();
 </script>
 </body>
 </html>
