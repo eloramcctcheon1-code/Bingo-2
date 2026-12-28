@@ -1,0 +1,114 @@
+name: Build Bingo 2 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Capacitor
+        run: |
+          npm install
+          npx cap add android
+
+      - name: Add Bingo native code and icon
+        run: |
+          mkdir -p android/app/src/main/java/com/bingo2/browser
+          cp native/*.kt android/app/src/main/java/com/bingo2/browser/
+          pip install pillow
+
+          python3 << 'PY'
+          import pathlib
+          from PIL import Image
+
+          icon = Image.open("resources/icon.jpg").convert("RGB")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192
+          }
+          for folder, size in sizes.items():
+              path = pathlib.Path(f"android/app/src/main/res/{folder}")
+              path.mkdir(parents=True, exist_ok=True)
+              resized = icon.resize((size, size), Image.LANCZOS)
+              resized.save(path / "ic_launcher.png")
+              resized.save(path / "ic_launcher_round.png")
+              resized.save(path / "ic_launcher_foreground.png")
+
+          p = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          perms = """
+              <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH"/>
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+              <uses-permission android:name="android.permission.INTERNET"/>
+          """
+          if "ACTIVITY_RECOGNITION" not in s:
+              s = s.replace("<application", perms + "\n    <application", 1)
+
+          service = """
+                  <service android:name=".StepService" android:foregroundServiceType="health" android:exported="false"/>
+                  <receiver android:name=".BootReceiver" android:exported="true">
+                      <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
+                  </receiver>
+          """
+          if "StepService" not in s:
+              s = s.replace("</application>", service + "\n    </application>", 1)
+          p.write_text(s)
+
+          g = pathlib.Path("android/app/build.gradle")
+          gs = g.read_text()
+          if "work-runtime" not in gs:
+              gs = gs.replace("dependencies {", 'dependencies {\n    implementation "androidx.work:work-runtime-ktx:2.9.0"', 1)
+          g.write_text(gs)
+
+          main = list(pathlib.Path("android/app/src/main/java").rglob("MainActivity.*"))[0]
+          ms = main.read_text()
+          if "StepService" not in ms and main.suffix == ".kt":
+              ms = ms.replace(
+                  "super.onCreate(savedInstanceState)",
+                  """registerPlugin(BingoNativePlugin::class.java)
+          super.onCreate(savedInstanceState)
+          if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+              startForegroundService(android.content.Intent(this, StepService::class.java))
+          } else {
+              startService(android.content.Intent(this, StepService::class.java))
+          }
+          NewsWorker.schedule(this)"""
+              )
+              main.write_text(ms)
+          print("Bingo native and icon patched")
+          PY
+
+      - name: Sync Bingo into app
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bingo2-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
