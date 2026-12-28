@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bingo [2]</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo.jpg">
 <meta name="theme-color" content="#ffffff">
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
@@ -14,7 +14,7 @@ body{margin:0;background:#f7f7f7;color:#111}
 header,main,nav{position:relative;z-index:2}
 header{display:flex;align-items:center;gap:8px;padding:14px 16px;background:rgba(255,255,255,.94);position:sticky;top:0;z-index:20}
 .logo{font-weight:900;font-size:21px;white-space:nowrap;cursor:pointer}
-.logo img{width:34px;height:34px;vertical-align:middle;border-radius:8px}
+.logo img{width:34px;height:34px;vertical-align:middle;border-radius:8px;object-fit:cover}
 .spacer{flex:1}
 .pill{border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 13px;font-weight:700}
 .pill.black{background:#000;color:#fff;border-color:#000}
@@ -23,7 +23,7 @@ main{padding:8px 18px 105px}
 .page{display:none}.page.active{display:block}
 .hero{text-align:center;padding:28px 0 18px}
 .heroLogo{font-size:58px;font-weight:950;letter-spacing:-3px;line-height:1}
-.heroLogo img{width:74px;height:74px;vertical-align:middle;border-radius:16px}
+.heroLogo img{width:74px;height:74px;vertical-align:middle;border-radius:16px;object-fit:cover}
 .hero p{color:#666;margin:10px 0 0}
 .search{display:flex;align-items:center;gap:8px;border:1px solid #e3e3e3;border-radius:18px;padding:8px 8px 8px 16px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.05)}
 .search input{flex:1;border:0;outline:0;font-size:17px;min-width:0;background:transparent}
@@ -98,7 +98,7 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 <div id="xmas"></div>
 
 <header>
-  <div class="logo" onclick="showPage('home')"><img src="logo.png"> Bingo<sup>[2]</sup></div>
+  <div class="logo" onclick="showPage('home')"><img src="logo.jpg"> Bingo<sup>[2]</sup></div>
   <div class="spacer"></div>
   <button class="pill" id="privateBtn" onclick="togglePrivate()">👁 Private</button>
   <button class="pill" id="toolsTopBtn" onclick="showPage('tools')">⚒ Tools</button>
@@ -108,7 +108,7 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 <main>
 <section class="page active" id="page-home">
   <div class="hero">
-    <div class="heroLogo"><img src="logo.png"> Bingo<sup style="font-size:26px">[2]</sup></div>
+    <div class="heroLogo"><img src="logo.jpg"> Bingo<sup style="font-size:26px">[2]</sup></div>
     <p>Fast browsing. Light on data.</p>
   </div>
   <form class="search" onsubmit="event.preventDefault();search(document.getElementById('q').value)">
@@ -255,7 +255,7 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
     <div class="settingRow"><b>🌙 Dark Mode</b><button class="switch off" onclick="this.classList.toggle('off')"></button></div>
   </div>
   <div style="text-align:center;margin-top:36px">
-    <img src="logo.png" style="width:64px;height:64px;border-radius:14px">
+    <img src="logo.jpg" style="width:64px;height:64px;border-radius:14px;object-fit:cover">
     <br><b>Bingo [2]</b>
     <p class="sub">Fast browsing. Light on data.<br><br>Made for fast, light browsing<br>bingo2support@gmail.com</p>
   </div>
@@ -290,7 +290,7 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 </div>
 <div class="banner" id="installBox">
   <button onclick="installBingo()">Install</button>
-  <img src="logo.png" style="width:34px;height:34px;border-radius:8px;vertical-align:middle">
+  <img src="logo.jpg" style="width:34px;height:34px;border-radius:8px;vertical-align:middle;object-fit:cover">
   <b>Install Bingo [2]</b><br><small style="color:#ddd">Add to your home screen for faster access.</small>
   <div style="clear:both;text-align:right"><a href="#" onclick="closeInstall();return false" style="color:#fff">Maybe Later</a></div>
   <p id="installHelp"></p>
