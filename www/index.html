@@ -19,13 +19,10 @@ body.dark .logo2{background:#c9c9c9;color:#000}
 #splash .logo2{font-size:118px;font-weight:900;animation:splashLogo .85s cubic-bezier(.2,.9,.25,1) both}
 @keyframes splashLogo{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:scale(1)}}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
-header{animation:slideDown .55s ease .95s both}
-.hero{animation:riseIn .6s ease 1.05s both}
+header{animation:slideDown .55s ease .95s both}.hero{animation:riseIn .6s ease 1.05s both}
 #page-home .search{animation:searchIn .6s ease 1.18s both,glowMove 5s linear 1.8s infinite}
-.chips{animation:riseIn .55s ease 1.3s both}
-.dataCard{animation:riseIn .6s ease 1.42s both}
-nav{animation:navUp .55s ease 1.25s both}
-#aiBtn{animation:aiPop .5s cubic-bezier(.2,1.4,.4,1) 1.55s both}
+.chips{animation:riseIn .55s ease 1.3s both}.dataCard{animation:riseIn .6s ease 1.42s both}
+nav{animation:navUp .55s ease 1.25s both}#aiBtn{animation:aiPop .5s cubic-bezier(.2,1.4,.4,1) 1.55s both}
 @keyframes slideDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes searchIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
@@ -36,22 +33,18 @@ nav{animation:navUp .55s ease 1.25s both}
 header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px;background:rgba(255,250,238,.88);backdrop-filter:blur(8px)}
 body.dark header{background:rgba(0,0,0,.92)}
 .headerLogo{display:flex;align-items:center;gap:5px;font-size:24px;font-weight:900;letter-spacing:-1.5px;color:#111}
-.headerLogo .logo2{font-size:22px}
-body.dark .headerLogo{color:#c9c9c9}
+.headerLogo .logo2{font-size:22px}body.dark .headerLogo{color:#c9c9c9}
 .iconBtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,252,244,.85);font-size:19px}
 body.dark .iconBtn{background:#111}
 .hero{text-align:center;border-bottom:4px double var(--text);padding:26px 0 16px;margin-bottom:18px}
 .heroTitle{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(58px,17vw,78px);font-weight:900;letter-spacing:-4px;line-height:1;color:#111}
-.heroTitle .logo2{font-size:.92em}
-body.dark .heroTitle{color:#c9c9c9}
-.hero p{font-size:17px;font-weight:600;color:#222;margin:10px 0 0}
-body.dark .hero p{color:#8f8f8f}
+.heroTitle .logo2{font-size:.92em}body.dark .heroTitle{color:#c9c9c9}
+.hero p{font-size:17px;font-weight:600;color:#222;margin:10px 0 0}body.dark .hero p{color:#8f8f8f}
 .paperDate{font-family:Georgia,serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--text);border-bottom:1px solid var(--text);padding:7px 4px;margin-top:14px}
 .search{display:flex;align-items:center;gap:10px;padding:15px 17px;border-radius:999px;border:2px solid transparent;background:linear-gradient(rgba(255,252,244,.94),rgba(255,252,244,.94)) padding-box,linear-gradient(120deg,#ff5f6d,#ffc371,#47e6a3,#3aa0ff,#a55cff,#ff5f6d) border-box;background-size:100% 100%,300% 300%}
 body.dark .search{background:linear-gradient(#111,#111) padding-box,linear-gradient(120deg,#ff5f6d,#ffc371,#47e6a3,#3aa0ff,#a55cff,#ff5f6d) border-box;background-size:100% 100%,300% 300%}
 .search:focus-within{box-shadow:0 0 14px rgba(255,95,109,.45),0 0 22px rgba(58,160,255,.4),0 0 30px rgba(165,92,255,.35)}
-.search input{flex:1;border:0;outline:0;background:transparent;min-width:0}
-.searchIcon{font-size:24px;line-height:1}
+.search input{flex:1;border:0;outline:0;background:transparent;min-width:0}.searchIcon{font-size:24px;line-height:1}
 @keyframes glowMove{0%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}100%{background-position:0 0,0% 50%}}
 .chips{display:flex;gap:8px;overflow:auto;padding:14px 0 4px;scrollbar-width:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,252,244,.85);border-radius:999px;padding:9px 14px;font-weight:700}
@@ -59,16 +52,13 @@ body.dark .chip{background:#141414}
 .dataCard{background:rgba(255,252,244,.88);border:2px solid var(--text);border-radius:20px;padding:18px;margin:20px 0;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
 body.dark .dataCard{background:#0d0d0d;box-shadow:5px 5px 0 #2b2b2b}
 .dataTop{display:flex;justify-content:space-between;align-items:center;font-family:Georgia,serif;font-size:18px;font-weight:900}
-#dataToggle{border:0;border-radius:999px;padding:8px 18px;font-weight:900;background:var(--green);color:#fff}
-#dataToggle.off{background:#888}
+#dataToggle{border:0;border-radius:999px;padding:8px 18px;font-weight:900;background:var(--green);color:#fff}#dataToggle.off{background:#888}
 .saved{font-family:Georgia,serif;font-size:34px;font-weight:900;text-align:center;margin-top:14px}
 .savedMoney{text-align:center;color:var(--green);font-weight:800;margin:4px 0 16px}
 .dataModes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .dataModes button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 4px;font-weight:800}
-.dataModes button small{color:var(--muted)}
-.dataModes button.active{background:var(--text);color:var(--bg)}
-.dataModes button.active small{color:inherit;opacity:.75}
-body.liteMode .newsItem img{display:none}
+.dataModes button small{color:var(--muted)}.dataModes button.active{background:var(--text);color:var(--bg)}
+.dataModes button.active small{color:inherit;opacity:.75}body.liteMode .newsItem img{display:none}
 .sectionHead{display:flex;justify-content:space-between;align-items:end;border-top:2px solid var(--text);border-bottom:1px solid var(--line);padding:9px 0 7px;margin:30px 0 14px}
 .sectionHead h2{font-family:Georgia,serif;font-size:22px;text-transform:uppercase;margin:0}
 .sectionHead span{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:13px}
@@ -77,8 +67,7 @@ body.liteMode .newsItem img{display:none}
 body.dark .siteIcon{background:#141414}
 .card,.shop{background:rgba(255,252,244,.82);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 body.dark .card,body.dark .shop{background:#0d0d0d}
-.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.shop{text-align:center;font-weight:900;font-size:17px}
+.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shop{text-align:center;font-weight:900;font-size:17px}
 .shopIcon{width:62px;height:62px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900}
 .shop.jumia{color:#f68b1e}.shop.jumia .shopIcon{background:rgba(246,139,30,.16);border:2px solid #f68b1e}
 .shop.temu{color:#fb7701}.shop.temu .shopIcon{background:rgba(251,119,1,.16);border:2px solid #fb7701}
@@ -103,8 +92,7 @@ body.dark .toolIcon{background:#141414}
 .wallGrid button{height:92px;border:2px solid var(--line);border-radius:16px;background-size:cover;background-position:center;font-weight:800;font-size:13px;color:#111;text-shadow:0 1px 6px #fff}
 .wallGrid button.active{border-color:var(--blue);outline:3px solid rgba(26,115,232,.25)}
 .chat{padding:14px;border-radius:16px;margin:10px 0;line-height:1.5}
-.chatAI{background:rgba(255,252,244,.88);border:1px solid var(--line)}
-body.dark .chatAI{background:#111}
+.chatAI{background:rgba(255,252,244,.88);border:1px solid var(--line)}body.dark .chatAI{background:#111}
 h1.pageTitle{font-family:Georgia,serif;text-transform:uppercase;border-bottom:4px double var(--text);padding-bottom:12px}
 nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(500px,calc(100% - 24px));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,250,238,.94);border:1px solid var(--line);border-radius:24px;padding:16px 4px;backdrop-filter:blur(10px)}
 body.dark nav{background:rgba(10,10,10,.96)}
@@ -119,60 +107,34 @@ nav button.active{color:var(--text);text-decoration:underline;text-underline-off
 <div id="splash"><span class="logo2">2</span></div>
 <div class="app">
 <header><div class="headerLogo">Bingo<span class="logo2">2</span></div><div><button class="iconBtn" onclick="toggleDark()">◐</button> <button class="iconBtn" onclick="showPage('settings')">☰</button></div></header>
-
 <section id="page-home" class="page active">
 <div class="hero"><div class="heroTitle">Bingo<span class="logo2">2</span></div><p>Fast browsing. Light on data.</p><div class="paperDate" id="paperDate"></div></div>
 <form class="search" onsubmit="doSearch(event,'homeQ')"><span class="searchIcon">⌕</span><input id="homeQ" placeholder="Search or type website"></form>
 <div class="chips" id="chips"></div>
-<div class="dataCard">
-<div class="dataTop"><span>Data Saver</span><button id="dataToggle" onclick="toggleData()">ON</button></div>
-<div class="saved"><span id="savedMB">0.0</span> MB saved today</div>
-<div class="savedMoney" id="savedMoney">≈ ₦0 saved</div>
-<div class="dataModes">
-<button data-mode="lite" onclick="setDataMode('lite')">Lite<br><small>Max saving</small></button>
-<button data-mode="balanced" onclick="setDataMode('balanced')">Balanced<br><small>Recommended</small></button>
-<button data-mode="full" onclick="setDataMode('full')">Full<br><small>No saving</small></button>
-</div></div>
+<div class="dataCard"><div class="dataTop"><span>Data Saver</span><button id="dataToggle" onclick="toggleData()">ON</button></div>
+<div class="saved"><span id="savedMB">0.0</span> MB saved today</div><div class="savedMoney" id="savedMoney">≈ ₦0 saved</div>
+<div class="dataModes"><button data-mode="lite" onclick="setDataMode('lite')">Lite<br><small>Max saving</small></button><button data-mode="balanced" onclick="setDataMode('balanced')">Balanced<br><small>Recommended</small></button><button data-mode="full" onclick="setDataMode('full')">Full<br><small>No saving</small></button></div></div>
 <div class="sectionHead"><h2>Popular Sites</h2><span>Quick open</span></div><div class="sites" id="sites"></div>
 <div class="sectionHead"><h2>Shop & Save</h2><span>Nigeria</span></div><div class="shopGrid" id="shops"></div>
 <div class="sectionHead"><h2>Tools</h2><span onclick="showPage('tools')">See all</span></div><div class="toolsRow" id="toolsRow"></div>
-<div class="sectionHead"><h2>Today's News</h2><span>Front page</span></div><div class="tabs" id="newsTabs"></div><div id="news"></div>
+<div class="sectionHead"><h2>Today's News</h2><span id="newsLocation">Finding location...</span></div><div class="tabs" id="newsTabs"></div><div id="news"></div>
 </section>
-
 <section id="page-explore" class="page"><h1 class="pageTitle">Explore</h1><form class="search" onsubmit="doSearch(event,'exploreQ')"><span class="searchIcon">⌕</span><input id="exploreQ" placeholder="Search the web"></form><div class="sectionHead"><h2>Popular Sites</h2><span>All</span></div><div class="sites" id="sites2"></div></section>
 <section id="page-tools" class="page"><h1 class="pageTitle">Tools</h1><div id="toolsList"></div></section>
 <section id="page-ai" class="page"><h1 class="pageTitle">Bingo AI</h1><div id="chatBox"><div class="chat chatAI">Ask me anything. I will answer short and clear to save your data.</div></div><form class="search" onsubmit="askAI(event)"><input id="aiQ" placeholder="Ask Bingo AI"><button style="border:0;background:transparent;font-size:20px">➤</button></form></section>
-
-<section id="page-settings" class="page">
-<h1 class="pageTitle">Settings</h1>
+<section id="page-settings" class="page"><h1 class="pageTitle">Settings</h1>
 <div class="sectionHead"><h2>Theme</h2><span>Wallpaper</span></div>
 <div class="card"><b>App wallpaper</b><p style="color:var(--muted)">Choose a theme or use your own picture from gallery.</p>
-<div class="wallGrid">
-<button onclick="setWallpaper('paper.jpg',this)" style="background-image:url(paper.jpg)">Milky Paper</button>
-<button onclick="setWallpaper('',this)" style="background:#fffaf0">Milky</button>
-<button onclick="setWallpaper('gradient1',this)" style="background:linear-gradient(135deg,#ff9a9e,#a18cd1)">Sunset</button>
-<button onclick="setWallpaper('gradient2',this)" style="background:linear-gradient(135deg,#89f7fe,#66a6ff)">Ocean</button>
-<button onclick="setWallpaper('gradient3',this)" style="background:linear-gradient(135deg,#0f2027,#2c5364);color:#fff">Night</button>
-<button onclick="wallFile.click()" style="background:var(--soft)">My Picture</button>
-</div>
-<input id="wallFile" type="file" accept="image/*" hidden>
-<button class="primary" onclick="setWallpaper('paper.jpg')">Reset to Milky Paper</button></div>
+<div class="wallGrid"><button onclick="setWallpaper('paper.jpg',this)" style="background-image:url(paper.jpg)">Milky Paper</button><button onclick="setWallpaper('',this)" style="background:#fffaf0">Milky</button><button onclick="setWallpaper('gradient1',this)" style="background:linear-gradient(135deg,#ff9a9e,#a18cd1)">Sunset</button><button onclick="setWallpaper('gradient2',this)" style="background:linear-gradient(135deg,#89f7fe,#66a6ff)">Ocean</button><button onclick="setWallpaper('gradient3',this)" style="background:linear-gradient(135deg,#0f2027,#2c5364);color:#fff">Night</button><button onclick="wallFile.click()" style="background:var(--soft)">My Picture</button></div>
+<input id="wallFile" type="file" accept="image/*" hidden><button class="primary" onclick="setWallpaper('paper.jpg')">Reset to Milky Paper</button></div>
 <div class="card"><div class="row"><div><b>Dark mode</b><p style="color:var(--muted);margin:4px 0">Black background, ash text</p></div><button id="darkSwitch" class="switch" onclick="toggleDark()"></button></div></div>
 <div class="card"><div class="row"><div><b>Data Saver</b><p style="color:var(--muted);margin:4px 0" id="dataSettingText">Balanced mode</p></div><button id="dataSwitch" class="switch on" onclick="toggleData()"></button></div></div>
 <div class="card"><b>About Bingo 2</b><p style="color:var(--muted)">Fast browsing. Light on data. Made for Nigeria.</p></div>
 </section>
 </div>
-
 <button id="aiBtn" onclick="showPage('ai')">AI</button>
-<nav id="bottomNav">
-<button data-page="home" class="active" onclick="showPage('home')">Home</button>
-<button data-page="explore" onclick="showPage('explore')">Explore</button>
-<button data-page="tools" onclick="showPage('tools')">Tools</button>
-<button data-page="ai" onclick="showPage('ai')">AI</button>
-<button data-page="settings" onclick="showPage('settings')">Settings</button>
-</nav>
+<nav id="bottomNav"><button data-page="home" class="active" onclick="showPage('home')">Home</button><button data-page="explore" onclick="showPage('explore')">Explore</button><button data-page="tools" onclick="showPage('tools')">Tools</button><button data-page="ai" onclick="showPage('ai')">AI</button><button data-page="settings" onclick="showPage('settings')">Settings</button></nav>
 <div id="toast"></div>
-
 <script>
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
@@ -196,9 +158,11 @@ $('shops').innerHTML=[['J','Jumia','https://jumia.com.ng','jumia'],['K','Konga',
 const TOOLS=[['123','Calculator','https://www.google.com/search?q=calculator'],['°C','Weather','https://www.google.com/search?q=weather+Nigeria'],['₦','Exchange','https://www.google.com/search?q=dollar+to+naira'],['FT','Scores','https://www.google.com/search?q=football+scores'],['N','News','https://news.google.com'],['J','JAMB','https://jamb.gov.ng'],['Job','Jobs','https://www.google.com/search?q=jobs+Nigeria'],['Map','Maps','https://maps.google.com']];
 $('toolsRow').innerHTML=TOOLS.slice(0,4).map(t=>`<div onclick="openUrl('${t[2]}')"><div class="toolIcon">${t[0]}</div>${t[1]}</div>`).join('');
 $('toolsList').innerHTML=TOOLS.map(t=>`<div class="card row" onclick="openUrl('${t[2]}')"><b>${t[0]} &nbsp; ${t[1]}</b><span>›</span></div>`).join('');
-const NEWS={'Top':[['Nigeria front page: top stories today','Bingo News'],['Super Eagles prepare for next match','Sports Desk'],['Naira exchange rate update today','Business Desk']],'Sports':[['Premier League results and table','Sports Desk'],['Super Eagles latest news','Sports Desk']],'Business':[['Dollar to naira rate today','Business Desk'],['Fuel price update across Nigeria','Business Desk']],'Entertainment':[['Latest Nigerian music and movies','Entertainment Desk'],['Nollywood top stories today','Entertainment Desk']]};
-function renderNews(cat){document.querySelectorAll('#newsTabs button').forEach(b=>b.classList.toggle('active',b.textContent===cat));$('news').innerHTML=NEWS[cat].map((n,i)=>`<div class="newsItem" onclick="openUrl('https://www.google.com/search?q=${encodeURIComponent(n[0])}')"><img src="https://picsum.photos/seed/bingo${cat}${i}/200/160"><div><small>${n[1]}</small><b>${n[0]}</b><small>Tap to read • Data Saver ON</small></div></div>`).join('')}
-$('newsTabs').innerHTML=Object.keys(NEWS).map(c=>`<button onclick="renderNews('${c}')">${c}</button>`).join('');renderNews('Top');
+let userCountry='Nigeria',userCode='NG';
+async function findCountry(){try{const r=await fetch('https://ipapi.co/json/');const d=await r.json();if(d.country_name){userCountry=d.country_name;userCode=d.country_code}}catch(e){}$('newsLocation').textContent=userCountry+' • Top News';loadNews('Top')}
+function newsQuery(cat){if(cat==='Top')return userCountry+' top news today';if(cat==='World')return 'world news today';if(cat==='Sports')return 'world sports news today football';if(cat==='Business')return 'world business news today economy';if(cat==='Entertainment')return 'world entertainment news today movies music';return cat+' news today'}
+async function loadNews(cat){document.querySelectorAll('#newsTabs button').forEach(b=>b.classList.toggle('active',b.textContent===cat));$('newsLocation').textContent=cat==='Top'?userCountry+' • Top News':'Worldwide';$('news').innerHTML='<div class="newsItem"><div><small>Loading</small><b>Loading news...</b></div></div>';addSaving(.3);const q=encodeURIComponent(newsQuery(cat));const rss=`https://news.google.com/rss/search?q=${q}&hl=en-${userCode}&gl=${userCode}&ceid=${userCode}:en`;const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);try{const r=await fetch(api);const d=await r.json();if(!d.items||!d.items.length)throw 0;$('news').innerHTML=d.items.slice(0,12).map((n,i)=>{const title=n.title.replace(/ - [^-]+$/,'');const source=(n.title.match(/ - ([^-]+)$/)||[])[1]||'World News';const img=n.thumbnail||n.enclosure?.link||`https://picsum.photos/seed/bingo${cat}${i}/200/160`;const date=new Date(n.pubDate).toLocaleDateString('en-NG',{day:'numeric',month:'short'});return `<div class="newsItem" onclick="openUrl('${n.link}')"><img src="${img}" onerror="this.src='https://picsum.photos/seed/bingo${i}/200/160'"><div><small>${source} • ${date}</small><b>${title}</b><small>Tap to read • Data Saver ON</small></div></div>`}).join('')}catch(e){$('news').innerHTML=`<div class="newsItem" onclick="openUrl('https://news.google.com/search?q=${q}')"><div><small>No connection</small><b>Tap to open ${cat} news</b></div></div>`}}
+$('newsTabs').innerHTML=['Top','World','Sports','Business','Entertainment'].map(c=>`<button onclick="loadNews('${c}')">${c}</button>`).join('');findCountry();
 function askAI(e){e.preventDefault();const q=$('aiQ').value.trim();if(!q)return;$('chatBox').innerHTML+=`<div class="chat" style="background:var(--text);color:var(--bg)">${q}</div><div class="chat chatAI">Short answer for: <b>${q}</b><br><button class="primary" onclick="openUrl('https://www.google.com/search?q=${encodeURIComponent(q)}')">Open full answer</button></div>`;$('aiQ').value='';addSaving(.6)}
 function applyWallpaper(v){const app=document.querySelector('.app');if(document.body.classList.contains('dark')){app.style.backgroundImage='none';return}if(!v){app.style.backgroundImage='none';app.style.backgroundColor='#fffaf0'}else if(v==='gradient1')app.style.backgroundImage='linear-gradient(135deg,#ff9a9e,#fecfef,#a18cd1)';else if(v==='gradient2')app.style.backgroundImage='linear-gradient(135deg,#89f7fe,#66a6ff)';else if(v==='gradient3')app.style.backgroundImage='linear-gradient(135deg,#0f2027,#203a43,#2c5364)';else app.style.backgroundImage=`url("${v}")`;app.style.backgroundSize='cover';app.style.backgroundPosition='center';app.style.backgroundAttachment='fixed'}
 function setWallpaper(v,btn){localStorage.wallpaper=v;applyWallpaper(v);document.querySelectorAll('.wallGrid button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');toast('Wallpaper changed')}
